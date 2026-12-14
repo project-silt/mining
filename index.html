@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mine SILT</title>
+  <meta name="description" content="Anyone can mine SILT with an ordinary computer. Set up a miner, check your rewards, and see what happens at block 400,000.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Mine SILT">
+  <meta property="og:description" content="Anyone can mine SILT with an ordinary computer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mining.siltnetwork.org/">
+  <meta property="og:image" content="https://siltnetwork.org/assets/social-preview-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://siltnetwork.org/assets/social-preview-1200x630.png">
+  <script src="theme.js?v=3"></script>
+    <link rel="stylesheet" href="https://siltnetwork.org/style.css?v=16">
+    <link rel="stylesheet" href="assets/motion.css?v=3">
+    <style>.prose{max-width:min(50rem,calc(100vw - 3rem));overflow-wrap:anywhere}.prose code{overflow-wrap:anywhere}.prose pre code{overflow-wrap:normal}.prose table{display:block;overflow-x:auto}.prose pre{background:var(--panel,#252E24);color:inherit;padding:1rem 1.1rem;border-radius:.6rem;overflow-x:auto;font-size:.92rem;line-height:1.5;margin:1rem 0}.prose code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}.prose table{border-collapse:collapse;width:100%;margin:1rem 0}.prose td,.prose th{border-bottom:1px solid var(--line,#444);padding:.5rem .6rem;text-align:left;vertical-align:top;font-size:1rem;line-height:1.5}.prose td:first-child{white-space:nowrap;font-weight:600}.prose .note{border-left:3px solid var(--accent,#D9E6A4);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}.prose ol{padding-left:1.4rem}</style>
+    </head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="shell bar">
+      <a class="brand" href="https://siltnetwork.org/" aria-label="Silt home"><img src="assets/silt.svg" width="37" height="37" alt="">Silt</a>
+      <nav class="main-nav" aria-label="Main navigation"><a href="https://siltnetwork.org/" aria-current="page">Introduction</a><a href="https://siltnetwork.org/getting-started.html">Getting started</a><a href="https://siltnetwork.org/getting-started.html#wallets">Wallet</a><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a href="https://siltnetwork.org/docs/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Docs</a><a class="repo" href="https://github.com/project-silt/silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a></nav>
+      <fieldset class="appearance" id="appearance">
+        <legend class="sr-only">Appearance</legend>
+        <label class="theme-option" title="Light">
+          <input type="radio" name="appearance" value="light" aria-label="Light">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </label>
+        <label class="theme-option" title="Dark">
+          <input type="radio" name="appearance" value="dark" aria-label="Dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 13.2A8.9 8.9 0 0 1 10.8 3a9 9 0 1 0 10 10.2Z"/></svg>
+        </label>
+        <label class="theme-option" title="System">
+          <input type="radio" name="appearance" value="system" aria-label="System" checked>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>
+        </label>
+      </fieldset>
+    </div>
+  </header>
+  <main id="main">
+    <section class="shell gs-head">
+      <h1>Mine SILT</h1>
+      <p class="lead">Anyone can mine SILT with an ordinary computer. Mining runs until block 400,000, and then it stops for good.</p>
+    </section>
+    <article class="shell prose">
+      <h2>The short version</h2>
+      <ul>
+        <li>Mining uses your computer's CPU. There is no special hardware and no signup.</li>
+        <li>Each mined block pays 0.25 SILT. A reward can be spent 100 blocks after the block that earned it.</li>
+        <li>You need a Linux computer, or Docker on a Mac or Windows PC, and the latest signed node release. The steps below check its signature.</li>
+        <li>Rewards go to a payout address that you control. The private key never has to be on the mining machine.</li>
+        <li>If your internet drops, stop mining until your node has peers again. <a href="#internet">See how</a>.</li>
+        <li>At block 400,000, mining stops for good. Your mined SILT carries over. <a href="#after">What to do then</a>.</li>
+      </ul>
+
+      <h2>What you need</h2>
+      <ul>
+        <li>A Linux computer (x86-64 or ARM64) with Python 3.9 or later, <code>curl</code> and <code>tar</code>. On a Mac or Windows PC, install Docker Desktop and use <a href="#docker">Mine with Docker</a>.</li>
+        <li>OpenSSL 3.5 or later, to check the release signature. It is the first OpenSSL version that supports ML-DSA-65, the post-quantum signature Silt uses. Debian 13 includes it. On an older system, run the check inside a <code>debian:trixie-slim</code> container.</li>
+        <li>Disk space for a full copy of the chain's history. It keeps growing as the chain does.</li>
+        <li>One CPU core per node. A node mines on one thread, so more hashing power gives a better chance of winning each block.</li>
+      </ul>
+
+      <h2>Key facts</h2>
+      <table>
+        <tr><td>Block reward</td><td>0.25 SILT per mined block, spendable after 100 more blocks</td></tr>
+        <tr><td>Block target</td><td>3 seconds on average</td></tr>
+        <tr><td>Last mined block</td><td>400,000. Mining stops there for good.</td></tr>
+        <tr><td>Release</td><td>Tag <code>silt-mainnet-v47-linux</code>, for Linux x86-64 and ARM64. <a href="https://github.com/project-silt/silt/releases/tag/silt-mainnet-v47-linux" target="_blank" rel="noopener">Release page</a></td></tr>
+        <tr><td>Genesis hash</td><td><code>0x3ba972a4c718bbd1ee2fbd3470232011ded4b5b9fbc484777b23b0c534ac3b0b</code></td></tr>
+        <tr><td>Release manifest SHA-256</td><td><code>5611970d4afeffc6f22ec03bbe8e865c94771827cf3d0fedebd750cf7f5da24c</code></td></tr>
+        <tr><td>Release key fingerprint</td><td><code>f0dc3f1501c613848a95a58f9f47e10e823f700362b638d9bd172ce37bac690f</code></td></tr>
+        <tr><td>Peer port</td><td>TCP 30333. Outbound access is enough to mine.</td></tr>
+        <tr><td>Local RPC</td><td><code>http://127.0.0.1:9944</code></td></tr>
+      </table>
+
+      <h2 id="step-1">Step 1: download and verify the node</h2>
+      <p>Work in a new, empty folder. These commands download the release files and the verification script from the exact source commit, then check the release signature twice: before and after unpacking.</p>
+<pre><code>mkdir -p ~/silt/release &amp;&amp; cd ~/silt/release
+R=https://github.com/project-silt/silt/releases/download/silt-mainnet-v47-linux
+for f in release.json release.sig release-public.pem operator.tar.gz; do curl -fLO "$R/$f"; done
+curl -fL --create-dirs -o packages/mainnet/sign-scp-release.py \
+  https://raw.githubusercontent.com/project-silt/silt/f6e9248b1289ce44056b0a1a029842596264f07a/packages/mainnet/sign-scp-release.py
+M=5611970d4afeffc6f22ec03bbe8e865c94771827cf3d0fedebd750cf7f5da24c
+python3 packages/mainnet/sign-scp-release.py verify-archive "$M" --bundle "$PWD"
+tar -xzf operator.tar.gz
+python3 packages/mainnet/sign-scp-release.py verify "$M" --bundle "$PWD"</code></pre>
+      <p>Both checks must end with <code>SIGNATURE VERIFIED</code>. Keep the script in <code>packages/mainnet/</code> as shown, because it looks for its default paths relative to that folder. The release key fingerprint above is built into the script. Before you rely on it, compare it with a copy from someone you trust.</p>
+      <p>If your OpenSSL is older than 3.5, run the same commands (from <code>R=</code> on) inside a container started from <code>~/silt/release</code> with <code>docker run --rm -it -v "$PWD:/r" -w /r debian:trixie-slim bash</code>. First run <code>apt-get update &amp;&amp; apt-get install -y curl python3 openssl ca-certificates</code>.</p>
+      <p><strong>Why verify?</strong> The node program decides which chain you follow and where your rewards go. A tampered download could mine for someone else or follow a fake chain. The signature proves the files came from the Silt release key, and the manifest hash proves they are exactly the files that were reviewed.</p>
+
+      <h2 id="step-2">Step 2: get a payout address</h2>
+      <p>Your rewards go to a Silt address. If you already have one from Silt Wallet, siltcli or an earlier miner, use it and skip this step. Mining needs only the public address.</p>
+      <p>To make a new encrypted key with the tool included in the release:</p>
+<pre><code>mkdir -p -m 700 ~/silt/keys
+python3 -c 'import getpass, json; print(json.dumps({"password": getpass.getpass("New wallet password: ")}))' \
+  | artifacts/bin/silt-wallet keygen-encrypted ~/silt/keys/miner.key
+artifacts/bin/silt-wallet address ~/silt/keys/miner.key</code></pre>
+      <p>The last command prints your address, which starts with <code>5</code>. Check that you remember the password:</p>
+<pre><code>python3 -c 'import getpass, json; print(json.dumps({"password": getpass.getpass("Wallet password: ")}))' \
+  | artifacts/bin/silt-wallet verify-backup ~/silt/keys/miner.key</code></pre>
+      <p>Copy <code>~/silt/keys/miner.key</code> to offline storage. Anyone with the file and the password can spend your SILT. Without both, nobody can, including the Silt team. Never paste a recovery phrase, password or key file into a chat or an AI assistant.</p>
+
+      <h2 id="step-3">Step 3: sync the chain</h2>
+      <p>Start the node without mining first. It catches up with the network before it spends any effort on blocks.</p>
+<pre><code>cd ~/silt/release
+python3 artifacts/run-scp-node.py --base-path ~/silt/node --state ~/silt/state</code></pre>
+      <p>The node finds peers through the bootnodes built into the release and prints <code>Syncing … target=#…</code> lines. Check it from a second terminal:</p>
+<pre><code>python3 - &lt;&lt;'EOF'
+import json, urllib.request
+def rpc(method, params=[]):
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+    req = urllib.request.Request("http://127.0.0.1:9944", body, {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=10))["result"]
+print("genesis:", rpc("chain_getBlockHash", [0]))
+print("health: ", rpc("system_health"))
+print("sync:   ", rpc("system_syncState"))
+EOF</code></pre>
+      <p>The genesis must be <code>0x3ba972a4…ac3b0b</code>, and <code>peers</code> should be at least 1. Wait until <code>isSyncing</code> is <code>false</code> and <code>currentBlock</code> matches the <a href="https://siltapp.io/#explorer" target="_blank" rel="noopener">explorer</a>. A new node usually syncs a few hundred blocks per second. If <code>peers</code> stays at 0, allow outbound TCP to ports 30333 and 30334.</p>
+
+      <h2 id="step-4">Step 4: start mining</h2>
+      <p>Stop the node with Ctrl-C, then start it again with the same folders and your address:</p>
+<pre><code>PAYOUT=5...your address...
+python3 artifacts/run-scp-node.py --base-path ~/silt/node --state ~/silt/state --mine-to "$PAYOUT"</code></pre>
+      <p>The node now tries proofs of work continuously. It stops mining by itself after block 400,000. Use the same <code>--base-path</code> and <code>--state</code> folders each time you restart.</p>
+      <p>To keep it running after you log out, use a service manager. Here is a systemd example. Replace <code>you</code> with your user name:</p>
+<pre><code># /etc/systemd/system/silt-miner.service
+[Unit]
+Description=Silt miner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=you
+WorkingDirectory=/home/you/silt/release
+ExecStart=/usr/bin/python3 artifacts/run-scp-node.py --base-path /home/you/silt/node --state /home/you/silt/state --mine-to 5...your address...
+Restart=on-failure
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+      <p>Then run <code>sudo systemctl enable --now silt-miner</code>, and <code>journalctl -u silt-miner -f</code> to watch it.</p>
+
+      <h2 id="internet">If your internet drops</h2>
+      <div class="note"><p><strong>Stop mining until your node has peers again.</strong> Otherwise your blocks can end up on a branch nobody else uses.</p></div>
+      <p>To stop mining, stop the node and start it again without <code>--mine-to</code>, as in <a href="#step-3">Step 3</a>. When <code>peers</code> is at least 1 and <code>isSyncing</code> is <code>false</code>, start it again with <code>--mine-to</code>.</p>
+
+      <h2 id="step-5">Step 5: check your rewards</h2>
+      <p>Paste your address into <strong>Accounts</strong> on <a href="https://siltapp.io/#accounts" target="_blank" rel="noopener">Siltapp</a>. It shows each block you mined, the 0.25 SILT reward and the height at which it unlocks. A reward becomes spendable 100 blocks after the block that earned it.</p>
+      <p><strong>Why the 100-block wait?</strong> Two miners sometimes find a block at nearly the same moment. The network keeps one and drops the other. The wait means a reward becomes spendable only once its block is safely buried. The node also has fixed checkpoints at blocks 61,233, 80,000, 82,000, 100,000 and 105,000, and refuses reorganizations deeper than 100 blocks, so the history before them can never be replaced.</p>
+
+      <h2 id="docker">Mine with Docker (Mac or Windows)</h2>
+      <p>The release contains Linux programs. On a Mac (Apple Silicon or Intel) or a Windows PC, run them in a Linux container. Do Step 1 first, using the container command in that step if you need it, and keep the unpacked <code>~/silt/release</code> folder. To create a payout address, open a shell from that folder:</p>
+<pre><code>docker run --rm -it -v "$PWD:/silt:ro" -v "$HOME/silt/keys:/keys" -w /silt python:3.12-slim bash</code></pre>
+      <p>Inside it, run the Step 2 commands with <code>/keys/miner.key</code> in place of <code>~/silt/keys/miner.key</code>, then type <code>exit</code>. The key file stays in <code>~/silt/keys</code> on your computer.</p>
+      <p>Then start the miner. Its database lives in a Docker volume called <code>silt-data</code>.</p>
+<pre><code>PAYOUT=5...your address...
+docker run -d --name silt-miner --restart unless-stopped --stop-timeout 60 \
+  -v "$PWD:/silt:ro" -v silt-data:/data python:3.12-slim \
+  python3 /silt/artifacts/run-scp-node.py --base-path /data/node --state /data/state --mine-to "$PAYOUT"
+docker logs -f silt-miner</code></pre>
+      <p>The container doesn't need any published ports to mine. To sync before mining, start it once without <code>--mine-to</code> and wait until the logs show it has caught up. Then run <code>docker rm -f silt-miner</code> and start it again with <code>--mine-to</code>. The volume keeps the database. To pause mining after an internet drop, run <code>docker rm -f silt-miner</code> and start it again without <code>--mine-to</code>; the volume keeps the database.</p>
+
+      <h2 id="after">What happens at block 400,000</h2>
+      <ul>
+        <li><strong>Mining stops for good.</strong> Block 400,000 is the last mined block. After it, new SILT goes to the chain validators and nominators who secure the network, not to miners.</li>
+        <li><strong>Your mined SILT carries over.</strong> It stays in your mining account. In Silt Wallet, choose <strong>Have SILT from mining?</strong> and add your mining account. If you see 0 SILT, that is why: your SILT is in your mining account. Add your mining account.</li>
+        <li><strong>Node operators must switch to the new node software.</strong> A node on the release above doesn't follow the chain after block 400,000. The new node software will be available before mining ends. This page will link to it when it is published.</li>
+        <li><strong>You don't need to do anything with a bond.</strong> Don't use <code>siltcli participate</code> on this chain. A bond made now doesn't carry over.</li>
+      </ul>
+      <p><a href="https://siltnetwork.org/docs/stake-day-1.html">Stake on day one</a> · <a href="https://siltnetwork.org/how-silt-started">How Silt started</a></p>
+    </article>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand"><a class="brand" href="https://siltnetwork.org/" aria-label="Silt home"><img src="assets/silt.svg" width="28" height="28" alt="">Silt</a><p>An open network that pays people for useful work.</p></div>
+      <nav aria-label="Introduction"><h2>Introduction</h2><a href="https://siltnetwork.org/./#what-is-silt">What Silt is</a><a href="https://siltnetwork.org/./#how">How it works</a><a href="https://siltnetwork.org/./#examples">Examples</a><a href="https://siltnetwork.org/./#why">Why Silt</a><a href="https://siltnetwork.org/how-silt-started.html">How Silt started</a><a href="https://siltnetwork.org/./#who">Who it's for</a></nav>
+      <nav aria-label="Resources"><h2>Resources</h2><a href="https://siltnetwork.org/docs/">Documentation</a><a href="https://siltnetwork.org/docs/litepaper.html">Litepaper</a><a href="https://siltnetwork.org/docs/roadmap.html">The plan</a><a href="https://siltnetwork.org/docs/security.html">Security</a><a href="https://siltnetwork.org/docs/governance.html">Who controls Silt?</a></nav>
+      <nav aria-label="Participate"><h2>Participate</h2><a href="https://siltnetwork.org/getting-started.html">Get started</a><a href="https://siltnetwork.org/getting-started.html#wallets">Silt Wallet</a><a href="https://siltnetwork.org/docs/subnet-guide.html">Start a subnet</a><a href="https://siltnetwork.org/docs/launch.html">Run a node</a><a href="https://siltnetwork.org/docs/stake-day-1.html">Stake SILT</a></nav>
+      <nav aria-label="Other"><h2>Other</h2><a href="https://siltapp.io/" target="_blank" rel="noopener" aria-description="Opens in a new tab">Siltapp</a><a href="https://github.com/project-silt" target="_blank" rel="noopener" aria-description="Opens in a new tab">GitHub</a><a href="https://x.com/siltnetwork" target="_blank" rel="noopener" aria-description="Opens in a new tab">X</a><a href="https://siltnetwork.org/docs/archive-v1.html">Archive</a><a href="https://siltnetwork.org/docs/notices.html">Licenses and notices</a></nav>
+    </div>
+  </footer>
+  <script src="assets/nav.js?v=1" defer></script>
+  <script src="https://siltnetwork.org/assets/banner.js" defer></script>
+  <script src="assets/banner.js?v=1" defer></script>
+</body>
+</html>
