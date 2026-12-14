@@ -58,7 +58,7 @@
         <li>Each mined block pays 0.25 SILT. A reward can be spent 100 blocks after the block that earned it.</li>
         <li>You need a Linux computer, or Docker on a Mac or Windows PC, and the latest signed node release. The steps below check its signature.</li>
         <li>Rewards go to a payout address that you control. The private key never has to be on the mining machine.</li>
-        <li>Already mining? <a href="#upgrade">Upgrade to the latest node</a> before block 300,000.</li>
+        <li>Already mining? <a href="#upgrade">Make sure you run the latest node</a>.</li>
         <li>If your internet drops, stop mining until your node has peers again. <a href="#internet">See how</a>.</li>
         <li>At block 400,000, mining stops for good. Your mined SILT carries over. <a href="#after">What to do then</a>.</li>
       </ul>
@@ -85,10 +85,11 @@
       </table>
 
       <h2 id="upgrade">Already mining? Upgrade to the latest node</h2>
-      <p>The latest node release is required from block 300,000, when the chain installs its new rules. Nodes on v46 or older can't follow the chain past that block, so upgrade before then. Don't install v46.</p>
-      <p>Stop your node cleanly and keep its database. Verify the release as in <a href="#step-1">Step 1</a>. Then start the new release with the <strong>same</strong> database folder and the <strong>same</strong> payout address:</p>
-<pre><code>python3 artifacts/run-scp-node.py --base-path "$YOUR_EXISTING_DB" --state ~/silt/state --mine-to "$YOUR_ADDRESS"</code></pre>
-      <p>Your address and balance stay the same.</p>
+      <p>The latest node release is required from block 300,000. If your node is on v46 or older, it stops following the chain there. Upgrade now; the steps are the same if it has already stopped. Don't install v46.</p>
+      <p>Stop your node cleanly and keep its database. Verify the release as in <a href="#step-1">Step 1</a>. Then, from the folder you unpacked there, start the new release with the <strong>same</strong> database folder and the <strong>same</strong> payout address:</p>
+<pre><code>cd ~/silt/release
+python3 artifacts/run-scp-node.py --base-path "$YOUR_EXISTING_DB" --state ~/silt/state --mine-to "$YOUR_ADDRESS"</code></pre>
+      <p>Your address and balance stay the same. If you mine with Docker, use the same command as in <a href="#docker">Mine with Docker</a>, with your existing volume name.</p>
 
       <h2 id="step-1">Step 1: download and verify the node</h2>
       <p>Work in a new, empty folder. These commands download the release files and the verification script from the exact source commit, then check the release signature twice: before and after unpacking.</p>
