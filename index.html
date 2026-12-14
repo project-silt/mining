@@ -58,6 +58,7 @@
         <li>Each mined block pays 0.25 SILT. A reward can be spent 100 blocks after the block that earned it.</li>
         <li>You need a Linux computer, or Docker on a Mac or Windows PC, and the latest signed node release. The steps below check its signature.</li>
         <li>Rewards go to a payout address that you control. The private key never has to be on the mining machine.</li>
+        <li>Already mining? <a href="#upgrade">Upgrade to the latest node</a> before block 300,000.</li>
         <li>If your internet drops, stop mining until your node has peers again. <a href="#internet">See how</a>.</li>
         <li>At block 400,000, mining stops for good. Your mined SILT carries over. <a href="#after">What to do then</a>.</li>
       </ul>
@@ -83,6 +84,12 @@
         <tr><td>Local RPC</td><td><code>http://127.0.0.1:9944</code></td></tr>
       </table>
 
+      <h2 id="upgrade">Already mining? Upgrade to the latest node</h2>
+      <p>The latest node release is required from block 300,000, when the chain installs its new rules. Nodes on v46 or older can't follow the chain past that block, so upgrade before then. Don't install v46.</p>
+      <p>Stop your node cleanly and keep its database. Verify the release as in <a href="#step-1">Step 1</a>. Then start the new release with the <strong>same</strong> database folder and the <strong>same</strong> payout address:</p>
+<pre><code>python3 artifacts/run-scp-node.py --base-path "$YOUR_EXISTING_DB" --state ~/silt/state --mine-to "$YOUR_ADDRESS"</code></pre>
+      <p>Your address and balance stay the same.</p>
+
       <h2 id="step-1">Step 1: download and verify the node</h2>
       <p>Work in a new, empty folder. These commands download the release files and the verification script from the exact source commit, then check the release signature twice: before and after unpacking.</p>
 <pre><code>mkdir -p ~/silt/release &amp;&amp; cd ~/silt/release
@@ -99,7 +106,7 @@ python3 packages/mainnet/sign-scp-release.py verify "$M" --bundle "$PWD"</code><
       <p><strong>Why verify?</strong> The node program decides which chain you follow and where your rewards go. A tampered download could mine for someone else or follow a fake chain. The signature proves the files came from the Silt release key, and the manifest hash proves they are exactly the files that were reviewed.</p>
 
       <h2 id="step-2">Step 2: get a payout address</h2>
-      <p>Your rewards go to a Silt address. If you already have one from Silt Wallet, siltcli or an earlier miner, use it and skip this step. Mining needs only the public address.</p>
+      <p>Your rewards go to a Silt address. If you already have an address from Silt Wallet, siltcli or an earlier miner, use it and skip this step. Use the form that starts with <code>5</code>. If your wallet also shows a <code>silt_</code> address, copy the <code>5</code> one: the miner reads only that form. Mining needs only the public address.</p>
       <p>To make a new encrypted key with the tool included in the release:</p>
 <pre><code>mkdir -p -m 700 ~/silt/keys
 python3 -c 'import getpass, json; print(json.dumps({"password": getpass.getpass("New wallet password: ")}))' \
@@ -173,9 +180,9 @@ docker logs -f silt-miner</code></pre>
       <h2 id="after">What happens at block 400,000</h2>
       <ul>
         <li><strong>Mining stops for good.</strong> Block 400,000 is the last mined block. After it, new SILT goes to the chain validators and nominators who secure the network, not to miners.</li>
-        <li><strong>Your mined SILT carries over.</strong> It stays in your mining account. In Silt Wallet, choose <strong>Have SILT from mining?</strong> and add your mining account. If you see 0 SILT, that is why: your SILT is in your mining account. Add your mining account.</li>
+        <li><strong>Your mined SILT carries over.</strong> It stays in your mining account. Seeing 0 SILT? If you mined SILT, it's in your mining account. Add your mining account.</li>
         <li><strong>Node operators must switch to the new node software.</strong> A node on the release above doesn't follow the chain after block 400,000. The new node software will be available before mining ends. This page will link to it when it is published.</li>
-        <li><strong>You don't need to do anything with a bond.</strong> Don't use <code>siltcli participate</code> on this chain. A bond made now doesn't carry over.</li>
+        <li><strong>Don't bond now.</strong> Don't use <code>siltcli participate</code> on this chain. A bond made now does nothing; its 10 SILT returns to your balance at the switch.</li>
       </ul>
       <p><a href="https://siltnetwork.org/docs/stake-day-1.html">Stake on day one</a> · <a href="https://siltnetwork.org/how-silt-started">How Silt started</a></p>
     </article>
@@ -192,6 +199,5 @@ docker logs -f silt-miner</code></pre>
   </footer>
   <script src="assets/nav.js?v=1" defer></script>
   <script src="https://siltnetwork.org/assets/banner.js" defer></script>
-  <script src="assets/banner.js?v=1" defer></script>
 </body>
 </html>
